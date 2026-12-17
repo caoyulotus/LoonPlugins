@@ -4,9 +4,8 @@
 #!tag = 解锁脚本
 #!icon = 
 
+[Script]
+response if ${url} ~= /^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts)/i then script("https://raw.githubusercontent.com/xiaomaoJT/QxScript/main/rewrite/boxJS/source/koco.js") with tag="KocoWidgets", requires_body=true
+
 [Mitm]
 hostname = api.revenuecat.com, api.rc-backup.com
-
-[rewrite]
-^https?:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts) url script-response-body https://raw.githubusercontent.com/xiaomaoJT/QxScript/main/rewrite/boxJS/source/koco.js
-^https?:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts) url script-response-header https://raw.githubusercontent.com/xiaomaoJT/QxScript/main/rewrite/boxJS/source/koco.js
