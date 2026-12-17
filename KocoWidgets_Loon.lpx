@@ -1,8 +1,11 @@
-#!name = KocoWidgets
-#!desc = 将 QX 复写脚本转换为 Loon 插件，拦截 RevenueCat 订阅接口伪造 lifetime 订阅权益（Pocket Widgets 解锁）
-#!author = caoyulotus
+#!name = Koco Widgets
+#!desc = 将 QX 复写脚本转换为 Loon 插件。拦截 RevenueCat 订阅接口，伪造 Pocket Widgets（com.niko.PocketWidgetsApp.lifetime）终身订阅权益，一键解锁内购。
+#!author = caoyulotus (基于 xiaomaoJT/QxScript)
+#!homepage = https://github.com/caoyulotus/LoonPlugins
 #!tag = 解锁脚本
-#!icon = 
+#!icon = https://raw.githubusercontent.com/xiaomaoJT/QxScript/main/rewrite/boxJS/icon/xiaomao.png
+#!system = iOS, iPadOS
+#!loon_version = 3.0.0
 
 [Script]
 response if ${url} ~= /^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts)/i then script("https://raw.githubusercontent.com/xiaomaoJT/QxScript/main/rewrite/boxJS/source/koco.js") with tag="KocoWidgets", requires_body=true

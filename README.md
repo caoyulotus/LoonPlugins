@@ -1,23 +1,25 @@
 # LoonPlugins
 
-个人 Loon 插件仓库，集中存放转换 / 修改好的 Loon 插件（`.lpx`）。
+个人 Loon 插件仓库，集中存放转换 / 优化好的 Loon 插件（`.lpx`）。
 
 ## 插件列表
 
 ### 1. KocoWidgets_Loon.lpx
 
-将 QX（QuantumultX）复写脚本转换为 Loon 插件格式。
+将 QX（QuantumultX）复写脚本转换为 Loon 插件，并优化了插件元信息。
 
-**原版来源**：`xiaomaoJT/QxScript` 的 `rewrite/boxJS` 中的 XiaoMaoKocoWidgets（对应脚本 `source/koco.js`）。
+**原版来源**：`xiaomaoJT/QxScript` 的 `rewrite/boxJS/XiaoMaoKocoWidgets.js`（脚本 `source/koco.js`）。
 
-**修改内容**：
+**优化内容**：
 
-| 项目 | 修改说明 |
+| 项目 | 优化说明 |
 | --- | --- |
 | 插件格式 | `.lpx` 为纯文本配置（非 zip），头部使用 `#!name` / `#!desc` 等元信息 |
-| 拦截规则 | 改用 Loon 插件的 `[Script]` 语法：`response if ${url} ~= /正则/ then script("...") with tag=..., requires_body=true` |
+| 拦截规则 | 改用 Loon 插件官方的 `[Script]` 语法：`response if ${url} ~= /正则/ then script("...") with tag=..., requires_body=true` |
+| 图标 | 使用原版仓库作者 logo（`rewrite/boxJS/icon/xiaomao.png`） |
+| 元信息 | 补充 `#!homepage`、`#!system`、`#!loon_version` 等字段 |
 | 域名 | `[Mitm]` 段声明 `hostname = api.revenuecat.com, api.rc-backup.com` |
-| 脚本逻辑 | 脚本本体未改动（`Env()` 自动识别 Loon 环境），仅做格式转换 |
+| 脚本逻辑 | 脚本本体未改动（`Env()` 自动识别 Loon 环境），仅做格式转换与优化 |
 
 **原理**：拦截 RevenueCat 订阅接口，伪造 Pocket Widgets（`com.niko.PocketWidgetsApp.lifetime`）的终身订阅权益，使 App 认为已购买成功。
 
@@ -26,5 +28,6 @@
 1. 在 Loon 中导入本 `.lpx` 插件（配置 → 插件）。
 2. 开启 HTTPS 解密（MITM）并安装证书。
 3. 打开 App 点击「恢复购买」，出现解锁成功通知后即可关闭脚本。
+4. 若无效：先彻底关闭 App 进程，再打开插件/脚本，最后进 App 解锁。
 
 > ⚠️ 本仓库内容为学习参考，请于下载后 24 小时内删除，自行承担使用风险。
