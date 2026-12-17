@@ -1,0 +1,14 @@
+#!name = 百度网盘SVIP
+#!desc = 将 QX 复写脚本转换为 Loon 插件。拦截 pan.baidu.com 接口，伪造百度网盘 SVIP10 会员权益（极速下载、视频倍速、在线解压、30T空间等）。
+#!author = caoyulotus (基于 chxm1023/Rewrite)
+#!homepage = https://github.com/caoyulotus/LoonPlugins
+#!tag = 解锁脚本
+#!icon = 
+#!system = iOS, iPadOS
+#!loon_version = 3.0.0
+
+[Script]
+response if ${url} ~= /^https?:\/\/pan\.baidu\.com\/(act\/.+\/(activityentry|bchannel|cardwelfare|skin)|rest\/.+\/(membership\/user|pcs\/adv)|feed\/cardinfos|api\/(user\/getinfo|quota|loginstatus|account\/getprivilege)|buy\/ad\/conf|wap\/vip|coins\/taskcenter\/homensr)/i then script("https://raw.githubusercontent.com/chxm1023/Rewrite/main/bdcloud.js") with tag="百度网盘SVIP", requires_body=true
+
+[Mitm]
+hostname = pan.baidu.com
